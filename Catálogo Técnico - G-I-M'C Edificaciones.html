@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G-I-M'C Edificaciones | Guías Rápidas de Obra y Electricidad</title>
+  <style>
+    :root {
+      --bg-main: #0f1115;
+      --bg-surface: #171a21;
+      --bg-card: #1d212b;
+      --bg-elevated: #252a36;
+      --border: #2e3443;
+      --border-strong: #3f475b;
+      --accent: #f5b301;
+      --accent-hover: #ffc72c;
+      --accent-soft: rgba(245, 179, 1, 0.14);
+      --wa: #25d366;
+      --wa-hover: #1ebe5d;
+      --text-main: #f4f6f9;
+      --text-muted: #9aa4b5;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(239, 68, 68, 0.45);
+      --danger-text: #fca5a5;
+      --pro-bg: rgba(245, 179, 1, 0.18);
+      --pro-text: #ffd24d;
+      --free-bg: rgba(34, 197, 94, 0.15);
+      --free-text: #86efac;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(245, 179, 1, 0.08), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.03), transparent 30%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 17, 21, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #d99100);
+      color: #111318;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(245, 179, 1, 0.28);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-wa-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--wa);
+      color: #09180e;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 10px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.15s ease;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.28);
+      flex-shrink: 0;
+    }
+
+    .btn-wa-top:hover {
+      background: var(--wa-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero + Search */
+    .hero {
+      padding: 28px 0 20px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 179, 1, 0.3);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.55rem, 4.5vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.4px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 680px;
+      margin-bottom: 20px;
+    }
+
+    /* Search Box */
+    .search-wrap {
+      position: relative;
+      max-width: 760px;
+      margin-bottom: 16px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 15px 46px 15px 46px;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: #7c8799;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(245, 179, 1, 0.16);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      display: none;
+      place-items: center;
+      font-size: 1rem;
+    }
+
+    .search-clear.visible {
+      display: grid;
+    }
+
+    /* Filter Pills */
+    .filters-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .filters-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #111318;
+      border-color: var(--accent);
+    }
+
+    /* Catalog Meta */
+    .catalog-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0 14px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding-bottom: 28px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .brand-title {
+        font-size: 1.12rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    /* Tutorial Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .access-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .access-free {
+      background: var(--free-bg);
+      color: var(--free-text);
+    }
+
+    .access-pro {
+      background: var(--pro-bg);
+      color: var(--pro-text);
+      border: 1px solid rgba(245, 179, 1, 0.35);
+    }
+
+    .card-title {
+      font-size: 1.04rem;
+      font-weight: 750;
+      line-height: 1.32;
+      color: var(--text-main);
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .meta-items {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-cta {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 42px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+    }
+
+    .empty-state h3 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    /* Monetization Banners */
+    .monetization {
+      margin: 12px 0 40px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .monetization {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .banner {
+      background: linear-gradient(145deg, #1b202b, #141820);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner.highlight {
+      border-color: rgba(245, 179, 1, 0.5);
+      background: linear-gradient(145deg, rgba(245, 179, 1, 0.1), #161a23);
+    }
+
+    .banner-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .banner h2 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .banner p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .banner-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 0.9rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+      width: 100%;
+    }
+
+    @media (min-width: 520px) {
+      .banner-btn {
+        width: fit-content;
+      }
+    }
+
+    .btn-amber {
+      background: var(--accent);
+      color: #111318;
+    }
+
+    .btn-amber:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #09180e;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 32px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 8, 12, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 680px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px 18px 0 0;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @media (min-width: 680px) {
+      .modal-panel {
+        border-radius: 18px;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(23, 26, 33, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.28;
+      margin-top: 6px;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 1.25rem;
+      transition: background 0.15s ease;
+    }
+
+    .modal-close:hover {
+      background: #333a4a;
+    }
+
+    .modal-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Simulated Video Player */
+    .video-placeholder {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          #181c24,
+          #181c24 12px,
+          #1d222c 12px,
+          #1d222c 24px
+        );
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .play-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #111318;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 0 8px rgba(245, 179, 1, 0.18), 0 10px 25px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.06);
+      background: var(--accent-hover);
+    }
+
+    .video-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .video-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      max-width: 400px;
+    }
+
+    .video-toast {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: rgba(15, 17, 21, 0.9);
+      border: 1px solid rgba(245, 179, 1, 0.45);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .video-toast.show {
+      display: inline-block;
+    }
+
+    /* Modal Sections */
+    .section-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .steps-list li {
+      display: flex;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 0.82rem;
+      color: var(--text-main);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+    }
+
+    .safety-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.88rem;
+      color: var(--danger-text);
+    }
+
+    .safety-box strong {
+      color: #fecaca;
+    }
+
+    .modal-footer {
+      padding: 16px 18px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-wa-modal {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--wa);
+      color: #09180e;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-wa-modal:hover {
+      background: var(--wa-hover);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"></path>
+            <path d="M5 21V9l7-5 7 5v12"></path>
+            <path d="M9 21v-6h6v6"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">G-I-M'C Edificaciones</div>
+          <div class="brand-subtitle">Guías rápidas de obra y electricidad</div>
+        </div>
+      </div>
+
+      <a
+        class="btn-wa-top"
+        href="https://wa.me/50586347461?text=Hola%20G-I-M'C%20Edificaciones%2C%20quiero%20cotizar%20un%20trabajo%20de%20construcci%C3%B3n%20o%20electricidad."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L.05 24l6.3-1.65a11.88 11.88 0 0 0 5.7 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.06 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.38a9.84 9.84 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.45-4.44 9.89-9.91 9.89zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.09 3.19 5.06 4.47.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+        </svg>
+        Cotizar por WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero & Search -->
+    <section class="hero">
+      <div class="hero-badge">Biblioteca Técnica • Nicaragua</div>
+      <h1>Resuelve dudas de obra en <span>segundos</span></h1>
+      <p>
+        Busca el proceso exacto que necesitas revisar: instalación de techos, soldadura estructural, electricidad 110V/220V, acabados o sistemas de agua. Si prefieres que lo ejecutemos nosotros, cotiza directo por WhatsApp.
+      </p>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="¿Qué duda tienes hoy? Ej: golosos, breaker, porcelanato, soldadura..."
+          autocomplete="off"
+        />
+        <button id="searchClear" class="search-clear" type="button" aria-label="Limpiar búsqueda">×</button>
+      </div>
+
+      <div id="filterRow" class="filters-row" role="tablist" aria-label="Filtrar por categoría">
+        <!-- Pills generadas por JS -->
+      </div>
+    </section>
+
+    <!-- Results Count -->
+    <div class="catalog-meta">
+      <span id="resultsCount">Mostrando 9 tutoriales</span>
+      <span>Toca una tarjeta para ver el proceso</span>
+    </div>
+
+    <!-- Grid -->
+    <section id="tutorialGrid" class="grid" aria-live="polite">
+      <!-- Tarjetas generadas por JS -->
+    </section>
+
+    <!-- Monetization Banners -->
+    <section class="monetization">
+      <div class="banner highlight">
+        <div>
+          <div class="banner-eyebrow">Servicio Directo</div>
+          <h2>Asesoría Express por WhatsApp</h2>
+          <p>
+            ¿Tienes dudas en tu obra ahora mismo? Envíanos fotos o un video corto por WhatsApp y te damos criterio técnico, revisión de errores y recomendaciones antes de que gastes de más.
+          </p>
+        </div>
+        <a
+          class="banner-btn btn-wa"
+          href="https://wa.me/50586347461?text=Hola%20G-I-M'C%20Edificaciones%2C%20quiero%20agendar%20una%20Asesor%C3%ADa%20Express%20por%20WhatsApp%20para%20revisar%20fotos%2Fvideos%20de%20mi%20obra."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Solicitar Asesoría Express
+        </a>
+      </div>
+
+      <div class="banner">
+        <div>
+          <div class="banner-eyebrow">Material Pro</div>
+          <h2>Guías y Checklists de Supervisión</h2>
+          <p>
+            Descarga listas de verificación prácticas para supervisar techos, electricidad, soldadura y acabados paso a paso. Ideal para clientes, maestros de obra y contratistas.
+          </p>
+        </div>
+        <a
+          class="banner-btn btn-amber"
+          href="https://wa.me/50586347461?text=Hola%20G-I-M'C%20Edificaciones%2C%20me%20interesan%20las%20Gu%C3%ADas%20y%20Checklists%20de%20Supervisi%C3%B3n%20Pro.%20%C2%BFCu%C3%A1l%20es%20el%20precio%3F"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver precios de Checklists Pro
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      G-I-M'C Edificaciones • Construcción, Estructuras Metálicas, Electricidad y Remodelaciones • WhatsApp +505 8634-7461
+    </div>
+  </footer>
+
+  <!-- Modal de Tutorial -->
+  <div id="tutorialModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="card-top">
+            <span id="modalCategory" class="cat-tag"></span>
+            <span id="modalAccess" class="access-badge"></span>
+          </div>
+          <h2 id="modalTitle" class="modal-title"></h2>
+        </div>
+        <button id="modalClose" class="modal-close" type="button" aria-label="Cerrar ventana">×</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Reproductor de video simulado -->
+        <div class="video-placeholder">
+          <button id="playMockBtn" class="play-btn" type="button" aria-label="Reproducir tutorial">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+          <div class="video-label">Espacio listo para video real o tutorial con IA</div>
+          <div id="modalVideoInfo" class="video-sub"></div>
+          <div id="videoToast" class="video-toast">
+            Prototipo: aquí se reproducirá el clip de obra narrado con IA.
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">Resumen paso a paso</div>
+          <ol id="modalSteps" class="steps-list"></ol>
+        </div>
+
+        <div>
+          <div class="section-title">Materiales y herramientas clave</div>
+          <div id="modalMaterials" class="chips"></div>
+        </div>
+
+        <div class="safety-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+            <path d="M12 9v4"></path>
+            <path d="M12 17h.01"></path>
+          </svg>
+          <div>
+            <strong>Seguridad y calidad:</strong> <span id="modalSafety"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a id="modalWaBtn" class="btn-wa-modal" href="#" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L.05 24l6.3-1.65a11.88 11.88 0 0 0 5.7 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.06 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.38a9.84 9.84 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.45-4.44 9.89-9.91 9.89zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.09 3.19 5.06 4.47.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          Cotizar este trabajo por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "50586347461";
+
+    const CATEGORIES = [
+      "Todos",
+      "Techos y Estructuras",
+      "Electricidad",
+      "Acabados y Remodelación",
+      "Hidrosanitario y Bombas"
+    ];
+
+    const TUTORIALS = [
+      {
+        id: "golosos-techo",
+        title: "Cómo colocar los golosos del techo sin filtraciones",
+        category: "Techos y Estructuras",
+        duration: "3 min",
+        level: "Básico",
+        access: "Gratis",
+        keywords: "golosos tornillos techo zinc goteras filtraciones arandela neopreno clavadores",
+        summary: "Alineación, torque exacto y posición correcta en la cresta de la lámina para evitar goteras.",
+        steps: [
+          "Alinea la lámina con el clavador (perlín) y traza una línea recta de guía antes de perforar.",
+          "Coloca el goloso siempre en la parte alta (cresta) de la onda, nunca en el valle donde corre el agua.",
+          "Entra perpendicular (90°) al clavador con taladro de velocidad controlada.",
+          "Ajusta solo hasta que la arandela de neopreno haga contacto firme y se aplaste ligeramente sin reventar.",
+          "Limpia toda la viruta metálica al terminar para evitar óxido prematuro en la lámina."
+        ],
+        materials: [
+          "Golosos punta broca con arandela EPDM",
+          "Taladro atornillador y copa magnética 5/16",
+          "Línea de tiza / escuadra",
+          "Brocha para retirar viruta"
+        ],
+        safety: "Usa arnés de seguridad si trabajas sobre cubierta, guantes anticorte y nunca pises en medio de las ondas sin apoyar en los clavadores."
+      },
+      {
+        id: "electrodos-e7018-6010",
+        title: "Cuándo usar electrodo E7018 vs 6010/6011 en estructura",
+        category: "Techos y Estructuras",
+        duration: "4 min",
+        level: "Intermedio",
+        access: "Gratis",
+        keywords: "soldadura electrodo 7018 6010 6011 e7018 vigas estructura penetracion acero",
+        summary: "Criterio práctico para elegir penetración inicial vs. acabado estructural de alta resistencia.",
+        steps: [
+          "Usa E6010 o E6011 para pases de raíz, uniones con pintura/óxido ligero o cuando requieres alta penetración.",
+          "Limpia completamente la escoria con pica-escoria y cepillo de alambre antes de aplicar el siguiente cordón.",
+          "Usa E7018 (bajo hidrógeno) en vigas, placas base, conexiones críticas y cordones de refuerzo/acabado.",
+          "Ajusta el amperaje según el diámetro del electrodo y mantén el arco corto para evitar porosidad.",
+          "Inspecciona visualmente el cordón buscando fusión pareja, sin socavaciones ni cráteres al final."
+        ],
+        materials: [
+          "Electrodos E7018 y E6010/E6011",
+          "Máquina inversora DC/AC",
+          "Pica-escoria y cepillo de acero",
+          "Esmeril con disco de desbaste"
+        ],
+        safety: "Careta fotosensible, guantes de carnaza, peto y ventilación adecuada. Guarda el E7018 en lugar seco o termo para evitar humedad."
+      },
+      {
+        id: "placa-base-w10x26",
+        title: "Anclaje de placa base y vigas H W10x26",
+        category: "Techos y Estructuras",
+        duration: "5 min",
+        level: "Avanzado",
+        access: "Pro",
+        keywords: "anclaje placa base viga h w10x26 pernos pedestal columna concreto nivelacion",
+        summary: "Trazado de ejes, plomado de columna metálica y fijación de pernos para cargas estructurales.",
+        steps: [
+          "Replantea los ejes exactos en el pedestal y verifica la cota superior con nivel láser o manguera.",
+          "Fija los pernos de anclaje con plantilla rígida antes del colado (o perfora e inyecta anclaje epóxico según plano).",
+          "Coloca las placas base usando tuercas de nivelación para ajustar elevación y aplome de la viga H W10x26.",
+          "Aploma la columna en dos caras perpendiculares y realiza el apriete controlado en cruz.",
+          "Rellena el espacio bajo la placa con grout no retráctil para transferir la carga de manera uniforme."
+        ],
+        materials: [
+          "Placa base de acero según diseño",
+          "Pernos de anclaje / varilla roscada",
+          "Grout de alta resistencia no retráctil",
+          "Nivel de mano / nivel láser y torquímetro"
+        ],
+        safety: "Nunca liberes el izaje ni la grúa/polipasto hasta que los cuatro pernos estén debidamente apretados y asegurados."
+      },
+      {
+        id: "balanceo-carga",
+        title: "Balanceo de carga en centros de carga 110V/220V",
+        category: "Electricidad",
+        duration: "4 min",
+        level: "Intermedio",
+        access: "Gratis",
+        keywords: "balanceo carga centro de carga breaker 110v 220v panel electrico fases amperaje",
+        summary: "Cómo repartir circuitos entre las dos fases para evitar caídas de voltaje y disparos.",
+        steps: [
+          "Identifica todas las cargas del inmueble (aires acondicionados, bombas, cocina, tomas e iluminación).",
+          "Suma el consumo en amperios o watts de cada circuito y separa los equipos de 220V.",
+          "Distribuye los breakers de 110V alternando entre Fase A y Fase B para equilibrar la corriente.",
+          "Verifica que la diferencia de carga entre ambas fases sea la menor posible al encender equipos simultáneos.",
+          "Etiqueta cada breaker en la tapa del panel de forma clara para futuras revisiones."
+        ],
+        materials: [
+          "Centro de carga y breakers termomagnéticos",
+          "Pinza amperimétrica",
+          "Etiquetas identificadoras de circuitos",
+          "Destornilladores aislados 1000V"
+        ],
+        safety: "Desenergiza el breaker principal antes de mover conductores. Verifica ausencia de tensión con multímetro antes de tocar barras."
+      },
+      {
+        id: "contactor-rele-termico",
+        title: "Protección con contactor y relé térmico para bombas y compresores",
+        category: "Electricidad",
+        duration: "5 min",
+        level: "Avanzado",
+        access: "Pro",
+        keywords: "contactor rele termico bomba compresor motor arranque proteccion tablero",
+        summary: "Armado básico del circuito de fuerza y control para evitar que el motor se queme por sobrecarga.",
+        steps: [
+          "Conecta la alimentación del breaker hacia los bornes de fuerza L1/L2/L3 del contactor.",
+          "Acopla el relé térmico a la salida del contactor y regula el dial al amperaje nominal de la placa del motor.",
+          "Lleva la salida del relé térmico (T1/T2/T3) directamente a las borneras del motor o bomba.",
+          "Cablea el circuito de mando (flotador, presostato o botonera) en serie con los contactos 95-96 (NC) del relé y la bobina A1-A2.",
+          "Realiza una prueba de disparo manual en el botón TEST del relé para confirmar el corte inmediato."
+        ],
+        materials: [
+          "Contactor acorde al HP del motor",
+          "Relé térmico regulable",
+          "Breaker termomagnético",
+          "Riel DIN, terminales y borneras"
+        ],
+        safety: "Comprueba que la bobina del contactor coincida exactamente con el voltaje de control (110V o 220V) antes de energizar."
+      },
+      {
+        id: "tomas-iluminacion-locales",
+        title: "Instalación de tomacorrientes y puntos de iluminación en locales",
+        category: "Electricidad",
+        duration: "3 min",
+        level: "Básico",
+        access: "Gratis",
+        keywords: "tomacorrientes iluminacion luminarias local comercial conduit cable thhn polaridad",
+        summary: "Distribución limpia en tubería, calibre de cableado y prueba de polaridad correcta.",
+        steps: [
+          "Traza la altura estándar de tomacorrientes e interruptores según el uso comercial del área.",
+          "Fija cajas metálicas o PVC y conduce tubería EMT/conduit respetando el porcentaje de llenado.",
+          "Cablea manteniendo código de color: fase, neutro y tierra física independiente en cada circuito.",
+          "Conecta luminarias y tomacorrientes respetando la polaridad (ranura corta fase, larga neutro).",
+          "Prueba continuidad, tierra física y funcionamiento bajo carga antes de cerrar las placas."
+        ],
+        materials: [
+          "Cable THHN #12 / #14 según circuito",
+          "Tubería EMT o PVC eléctrica",
+          "Tomacorrientes con polo a tierra",
+          "Cinta aislante y probador de polaridad"
+        ],
+        safety: "No conectes equipos de alto consumo (como freidoras o cafeteras industriales) en el mismo circuito de iluminación."
+      },
+      {
+        id: "barra-pantry-porcelanato",
+        title: "Cómo instalar una barra/pantry con cubierta de porcelanato y niveladores",
+        category: "Acabados y Remodelación",
+        duration: "4 min",
+        level: "Intermedio",
+        access: "Gratis",
+        keywords: "barra pantry porcelanato niveladores pegamento fragua cocina cubierta",
+        summary: "Logra una superficie completamente plana, sin cejas y con juntas limpias de cocina.",
+        steps: [
+          "Verifica que la base de concreto o mampostería esté completamente a nivel y limpia de polvo.",
+          "Presenta las piezas de porcelanato en seco para planificar cortes simétricos y el área del lavaplatos.",
+          "Aplica pegamento específico para porcelanato con llana dentada en la base y doble encolado en la pieza.",
+          "Coloca clips y cuñas niveladoras en todas las uniones para eliminar desniveles (cejas).",
+          "Después del secado, retira los niveladores, limpia juntas y aplica fragua selladora impermeable."
+        ],
+        materials: [
+          "Porcelanato rectificado",
+          "Pegamento para porcelanato",
+          "Sistema de clips y cuñas niveladoras",
+          "Llana dentada, mazo de goma y cortadora"
+        ],
+        safety: "Utiliza gafas de protección y mascarilla al cortar porcelanato en seco para evitar partículas en ojos y vías respiratorias."
+      },
+      {
+        id: "gabinetes-gypsum",
+        title: "Construcción de gabinetes de gypsum listos para carpintería",
+        category: "Acabados y Remodelación",
+        duration: "4 min",
+        level: "Intermedio",
+        access: "Pro",
+        keywords: "gypsum gabinetes tabla yeso estructura metalica stud track refuerzos madera cocina",
+        summary: "Armado con refuerzos internos para soportar puertas, bisagras y cubiertas pesadas.",
+        steps: [
+          "Traza el perímetro exacto en piso y pared verificando escuadras de 90° antes de fijar los rieles.",
+          "Arma el bastidor con canales y postes galvanizados cada 40 cm (16 pulgadas) para mayor rigidez.",
+          "Instala refuerzos de madera o lámina en los puntos donde irán bisagras, gavetas y cargas.",
+          "Emplaza planchas de gypsum resistente a la humedad (verde) en zonas de cocina o lavamanos.",
+          "Masilla, encinta esquinas con esquinero metálico y deja liso para la instalación de carpintería."
+        ],
+        materials: [
+          "Postes y canales galvanizados",
+          "Láminas de gypsum resistente a humedad",
+          "Tornillos punta fina/broca para gypsum",
+          "Cinta de papel, pasta y esquineros"
+        ],
+        safety: "Asegura los rieles inferiores al piso con taquetes firmes y sella la base contra filtraciones de agua de limpieza."
+      },
+      {
+        id: "tanque-flotador-presostato",
+        title: "Conexión automática de tanque de agua con flotador eléctrico y presostato",
+        category: "Hidrosanitario y Bombas",
+        duration: "4 min",
+        level: "Intermedio",
+        access: "Gratis",
+        keywords: "tanque agua flotador electrico presostato bomba hidroneumatico automatico cisterna",
+        summary: "Evita que la bomba trabaje en seco y mantén presión constante en toda la red.",
+        steps: [
+          "Instala el flotador eléctrico dentro del tanque o cisterna ajustando el contrapeso para definir el nivel mínimo.",
+          "Conecta el flotador en el circuito de control para cortar automáticamente la bomba si falta agua.",
+          "Monta el presostato en el múltiple de descarga junto al tanque hidroneumático y el manómetro.",
+          "Verifica la precarga de aire del tanque hidroneumático según el rango de arranque y paro del presostato.",
+          "Prueba abriendo una llave: confirma el arranque suave, la presión constante y el paro sin golpe de ariete."
+        ],
+        materials: [
+          "Flotador eléctrico sellado (perilla)",
+          "Presostato y manómetro",
+          "Tanque hidroneumático y válvula check",
+          "Tubería y accesorios PVC presión"
+        ],
+        safety: "Aísla todas las uniones eléctricas del flotador lejos del agua y utiliza cinta vulcanizada o conectores estancos."
+      }
+    ];
+
+    let activeCategory = "Todos";
+    let searchQuery = "";
+
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const filterRow = document.getElementById("filterRow");
+    const tutorialGrid = document.getElementById("tutorialGrid");
+    const resultsCount = document.getElementById("resultsCount");
+
+    const modal = document.getElementById("tutorialModal");
+    const modalClose = document.getElementById("modalClose");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalAccess = document.getElementById("modalAccess");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalVideoInfo = document.getElementById("modalVideoInfo");
+    const modalSteps = document.getElementById("modalSteps");
+    const modalMaterials = document.getElementById("modalMaterials");
+    const modalSafety = document.getElementById("modalSafety");
+    const modalWaBtn = document.getElementById("modalWaBtn");
+    const playMockBtn = document.getElementById("playMockBtn");
+    const videoToast = document.getElementById("videoToast");
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function renderFilters() {
+      filterRow.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = cat === activeCategory;
+        return `<button type="button" class="pill ${isActive ? "active" : ""}" data-category="${cat}">${cat}</button>`;
+      }).join("");
+
+      filterRow.querySelectorAll(".pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category;
+          renderFilters();
+          renderGrid();
+        });
+      });
+    }
+
+    function getFilteredTutorials() {
+      const q = normalizeText(searchQuery.trim());
+      return TUTORIALS.filter((item) => {
+        const matchCat = activeCategory === "Todos" || item.category === activeCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const haystack = normalizeText(
+          `${item.title} ${item.category} ${item.summary} ${item.keywords} ${item.level}`
+        );
+        return haystack.includes(q);
+      });
+    }
+
+    function renderGrid() {
+      const list = getFilteredTutorials();
+      resultsCount.textContent =
+        list.length === 1
+          ? "Mostrando 1 tutorial"
+          : `Mostrando ${list.length} tutoriales`;
+
+      if (list.length === 0) {
+        const waFallback = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+          `Hola G-I-M'C Edificaciones, busqué "${searchQuery}" en su catálogo y no encontré el tutorial. ¿Me pueden ayudar?`
+        )}`;
+        tutorialGrid.innerHTML = `
+          <div class="empty-state">
+            <h3>No encontramos guías para "${searchQuery}"</h3>
+            <p>Prueba con otra palabra clave (ej: golosos, breaker, porcelanato, bomba) o consúltanos directo.</p>
+            <a class="banner-btn btn-wa" href="${waFallback}" target="_blank" rel="noopener noreferrer" style="margin:0 auto;">
+              Preguntar por WhatsApp
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      tutorialGrid.innerHTML = list
+        .map((item) => {
+          const badgeClass = item.access === "Pro" ? "access-pro" : "access-free";
+          const badgeText = item.access === "Pro" ? "Guía / Checklist Pro" : "Gratis";
+          return `
+            <button type="button" class="card" data-id="${item.id}">
+              <div>
+                <div class="card-top">
+                  <span class="cat-tag">${item.category}</span>
+                  <span class="access-badge ${badgeClass}">${badgeText}</span>
+                </div>
+                <h3 class="card-title" style="margin-top:12px;">${item.title}</h3>
+                <p class="card-desc">${item.summary}</p>
+              </div>
+              <div class="card-footer">
+                <div class="meta-items">
+                  <span class="meta-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M12 6v6l4 2"></path>
+                    </svg>
+                    ${item.duration}
+                  </span>
+                  <span class="meta-item">${item.level}</span>
+                </div>
+                <span class="card-cta">Ver guía →</span>
+              </div>
+            </button>
+          `;
+        })
+        .join("");
+
+      tutorialGrid.querySelectorAll(".card").forEach((card) => {
+        card.addEventListener("click", () => openModal(card.dataset.id));
+      });
+    }
+
+    function openModal(id) {
+      const item = TUTORIALS.find((t) => t.id === id);
+      if (!item) return;
+
+      modalCategory.textContent = item.category;
+      modalAccess.textContent = item.access === "Pro" ? "Guía / Checklist Pro" : "Gratis";
+      modalAccess.className = `access-badge ${item.access === "Pro" ? "access-pro" : "access-free"}`;
+      modalTitle.textContent = item.title;
+      modalVideoInfo.textContent = `Duración estimada: ${item.duration} • Nivel: ${item.level}`;
+      videoToast.classList.remove("show");
+
+      modalSteps.innerHTML = item.steps
+        .map(
+          (step, idx) => `
+          <li>
+            <span class="step-num">${idx + 1}</span>
+            <span>${step}</span>
+          </li>
+        `
+        )
+        .join("");
+
+      modalMaterials.innerHTML = item.materials
+        .map((mat) => `<span class="chip">${mat}</span>`)
+        .join("");
+
+      modalSafety.textContent = item.safety;
+
+      const message = `Hola G-I-M'C Edificaciones, vi el tutorial de "${item.title}" y quiero cotizar este servicio.`;
+      modalWaBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      searchClear.classList.toggle("visible", searchQuery.length > 0);
+      renderGrid();
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      searchClear.classList.remove("visible");
+      searchInput.focus();
+      renderGrid();
+    });
+
+    playMockBtn.addEventListener("click", () => {
+      videoToast.classList.add("show");
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    renderFilters();
+    renderGrid();
+  </script>
+</body>
+</html>
